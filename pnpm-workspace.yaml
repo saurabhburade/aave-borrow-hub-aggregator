@@ -7,3 +7,7 @@ allowBuilds:
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+
+overrides:
+  'cross-spawn@7.0.6': 7.1.1
+  'vite@8.2.2': 8.4.6

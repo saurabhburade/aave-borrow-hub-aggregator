@@ -1,7 +1,7 @@
 "use client"
 
 import {
-  ChainsFilter,
+  chainId as aaveChainId,
   Currency,
   OrderDirection,
   ReservesRequestFilter,
@@ -13,7 +13,7 @@ import {
   useUserSupplies,
 } from "@aave/react"
 import * as React from "react"
-import type { AppChainId } from "@/configs/chain-ids"
+import { type AppChainId, SUPPORTED_CHAIN_IDS } from "@/configs/chain-ids"
 import { ZERO_EVM_ADDRESS } from "@/configs/constants"
 import {
   mapCollateralAmountsByReserve,
@@ -24,6 +24,11 @@ import {
 
 type UserPositionsHookArgs = Parameters<typeof useUserPositions>[0]
 
+// The all-chains query can fail on unindexed metadata for chains we don't use.
+const marketChainsRequest = {
+  query: { chainIds: SUPPORTED_CHAIN_IDS.map(aaveChainId) },
+}
+
 /** Loads the market and connected-wallet data shared by the dashboard panels. */
 export function useMarketData({
   address,
@@ -32,7 +37,7 @@ export function useMarketData({
   address: string | undefined
   chainId: AppChainId
 }) {
-  const chains = useChains({ query: { filter: ChainsFilter.ALL } })
+  const chains = useChains(marketChainsRequest)
   const chainOptions = React.useMemo(
     () =>
       chains.data?.map((chain) => ({
